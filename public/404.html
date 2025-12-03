@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-cn" dir="ltr" class="scroll-smooth" data-default-appearance="light"
+<html lang="zh-cn" dir="ltr" class="scroll-smooth" data-default-appearance="dark"
   data-auto-appearance="true"><head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
   <meta charset="utf-8" />
   
@@ -26,8 +26,10 @@
   
   
   
-  <link type="text/css" rel="stylesheet" href="/css/main.bundle.min.a1fc928a0e3f6274e91d5456e2c57f2f4b57d0fe2a8270e82fdfe70647cfd810c5c3677b5a33f1a3377eaa984a1bbe55bb0aecd03e2ef0705eddd3b09dc4b606.css"
-    integrity="sha512-ofySig4/YnTpHVRW4sV/L0tX0P4qgnDoL9/nBkfP2BDFw2d7WjPxozd&#43;qphKG75Vuwrs0D4u8HBe3dOwncS2Bg==" />
+  
+  
+  <link type="text/css" rel="stylesheet" href="/css/main.bundle.min.d08c63a98bff779e3e8da83aab467f0559a523834b622085ae3537ccac9437f8cc7db614dd3caad9b7c5be900cc43a3a27b00914b12b65efb2421942c2b4d179.css"
+    integrity="sha512-0IxjqYv/d54&#43;jag6q0Z/BVmlI4NLYiCFrjU3zKyUN/jMfbYU3Tyq2bfFvpAMxDo6J7AJFLErZe&#43;yQhlCwrTReQ==" />
   
   
   <script type="text/javascript" src="/js/appearance.min.516a16745bea5a9bd011138d254cc0fd3973cd55ce6e15f3dec763e7c7c2c7448f8fe7b54cca811cb821b0c7e12cd161caace1dd794ac3d34d40937cbcc9ee12.js"
@@ -46,8 +48,12 @@
   
   
   
-  <script defer type="text/javascript" id="script-bundle" src="/js/main.bundle.min.bba497f294a14b70af4ae6f9028397dc7bc3bd265b3598850c6d3501b52e88c3af73a3d8d96978a591241c99896667f2407860d99b4d7d4ba7fea55807f5ac70.js"
-    integrity="sha512-u6SX8pShS3CvSub5AoOX3HvDvSZbNZiFDG01AbUuiMOvc6PY2Wl4pZEkHJmJZmfyQHhg2ZtNfUun/qVYB/WscA==" data-copy="复制" data-copied="已复制"></script>
+  
+  
+  
+  
+  <script defer type="text/javascript" id="script-bundle" src="/js/main.bundle.min.2a67eef73e614d33f9ae5710f8d754c0a604038d7e8e1048691847492e79a5c0413b40ba91f54880dbd3d9e8fb0857c3d6aaeb6a895db9bfd69cf7995f9b99f3.js"
+    integrity="sha512-Kmfu9z5hTTP5rlcQ&#43;NdUwKYEA41&#43;jhBIaRhHSS55pcBBO0C6kfVIgNvT2ej7CFfD1qrraoldub/WnPeZX5uZ8w==" data-copy="复制" data-copied="已复制"></script>
   
   
   
@@ -128,6 +134,24 @@
   
   
   <meta name="theme-color"/>
+
+  
+  <script>
+    
+    (function() {
+      if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
+        window.toggleTechEffects = function() {
+          try {
+            const current = localStorage.getItem('techMode') !== 'false';
+            localStorage.setItem('techMode', current ? 'false' : 'true');
+            location.reload();
+          } catch (e) {
+            console.warn('Tech effects toggle failed:', e);
+          }
+        };
+      }
+    })();
+  </script>
   
   
 </head>
@@ -140,7 +164,11 @@
   </div>
   
   
-  <div style="padding-left:0;padding-right:0;padding-top:2px;padding-bottom:3px"
+  <div class="min-h-[148px]"></div>
+<div class="fixed inset-x-0 pl-[24px] pr-[24px]" style="z-index:100">
+  <div id="menu-blur" class="absolute opacity-0 inset-x-0 top-0 h-full single_hero_background nozoom bg-neutral dark:bg-neutral-800"></div>
+  <div class="relative max-w-[64rem] ml-auto mr-auto">
+    <div style="padding-left:0;padding-right:0;padding-top:2px;padding-bottom:3px"
     class="main-menu flex items-center justify-between px-4 py-6 sm:px-6 md:justify-start gap-x-3">
     
     
@@ -365,6 +393,16 @@
 
 
 
+
+  </div>
+</div>
+<script>
+  window.addEventListener('scroll', function (e) {
+    var scroll = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    var background_blur = document.getElementById('menu-blur');
+    background_blur.style.opacity = (scroll / 300);
+  });
+</script>
 
   
   <div class="relative flex flex-col grow">

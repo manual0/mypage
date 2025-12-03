@@ -68,6 +68,10 @@
   {{ end }}
   {{ $jsMobileMenu := resources.Get "js/mobilemenu.js" }}
   {{ $assets.Add "js" (slice $jsMobileMenu) }}
+  {{ $jsTechEffects := resources.Get "js/tech-effects.js" }}
+  {{ if $jsTechEffects }}
+  {{ $assets.Add "js" (slice $jsTechEffects) }}
+  {{ end }}
   {{ if $assets.Get "js" }}
   {{ $bundleJS := $assets.Get "js" | resources.Concat "js/main.bundle.js" | resources.Minify | resources.Fingerprint
   "sha512" }}
@@ -129,6 +133,24 @@
   {{ partialCached "extend-head.html" .Site }}
   {{ end }}
   <meta name="theme-color"/>
+
+  <!-- Tech Effects Toggle -->
+  <script>
+    // Allow users to toggle tech effects for performance
+    (function() {
+      if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
+        window.toggleTechEffects = function() {
+          try {
+            const current = localStorage.getItem('techMode') !== 'false';
+            localStorage.setItem('techMode', current ? 'false' : 'true');
+            location.reload();
+          } catch (e) {
+            console.warn('Tech effects toggle failed:', e);
+          }
+        };
+      }
+    })();
+  </script>
   {{/* Firebase */}}
   {{ with $.Site.Params.firebase }}
   {{ if isset $.Site.Params "firebase" }}
@@ -138,13 +160,13 @@
   <script>
 
     const firebaseConfig = {
-      apiKey: {{ $.Site.Params.firebase.apiKey }},
-      authDomain: {{ $.Site.Params.firebase.apiKey }},
-      projectId: {{ $.Site.Params.firebase.projectId }},
-      storageBucket: {{ $.Site.Params.firebase.storageBucket }},
-      messagingSenderId: {{ $.Site.Params.firebase.messagingSenderId }},
-      appId: {{ $.Site.Params.firebase.appId }},
-      measurementId: {{ $.Site.Params.firebase.measurementId }}
+      apiKey: "{{ $.Site.Params.firebase.apiKey }}",
+      authDomain: "{{ $.Site.Params.firebase.authDomain }}",
+      projectId: "{{ $.Site.Params.firebase.projectId }}",
+      storageBucket: "{{ $.Site.Params.firebase.storageBucket }}",
+      messagingSenderId: "{{ $.Site.Params.firebase.messagingSenderId }}",
+      appId: "{{ $.Site.Params.firebase.appId }}",
+      measurementId: "{{ $.Site.Params.firebase.measurementId }}"
     };
 
     var app = firebase.initializeApp(firebaseConfig);
